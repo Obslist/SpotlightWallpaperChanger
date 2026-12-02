@@ -1,0 +1,127 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SpotlightWallpaperChanger.Views.MainWindow"
+        Title="Spotlight Wallpaper Changer"
+        Width="980" Height="640"
+        MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFFFFF"
+        Icon="avares://SpotlightWallpaperChanger/Assets/icon-256.png"
+        FontFamily="Microsoft YaHei UI">
+
+  <!-- 用 DockPanel：状态栏先停靠到底部，保证任何情况下都可见 -->
+  <DockPanel LastChildFill="True">
+
+    <!-- ==================== 底部状态栏 ==================== -->
+    <Border x:Name="StatusBar" DockPanel.Dock="Bottom"
+            Background="#1F2A37" Padding="16,8" MinHeight="32">
+      <TextBlock x:Name="StatusText" Text="正在启动…"
+                 Foreground="#E5E7EB" FontSize="12"/>
+    </Border>
+
+    <!-- ==================== 主体：左栏 + 右栏 ==================== -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="220"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- 左栏：标题列表 -->
+      <Border Grid.Column="0"
+              Background="#F5F6F8"
+              BorderBrush="#E3E5E9" BorderThickness="0,0,1,0">
+        <DockPanel Margin="14,18,14,12">
+
+          <StackPanel DockPanel.Dock="Top" Margin="6,0,6,16" Spacing="1">
+            <TextBlock Text="Spotlight" FontSize="16" FontWeight="Bold" Foreground="#111827"/>
+            <TextBlock Text="Wallpaper Changer" FontSize="16" FontWeight="Bold" Foreground="#111827"/>
+            <TextBlock Text="聚焦壁纸工具" FontSize="11" Foreground="#6B7280" Margin="0,7,0,0"/>
+          </StackPanel>
+
+          <ListBox x:Name="NavList"
+                   Background="Transparent" BorderThickness="0"
+                   SelectionChanged="OnNavSelectionChanged">
+            <ListBoxItem Content="切换壁纸" Padding="12,9" FontSize="13"/>
+            <ListBoxItem Content="设置" Padding="12,9" FontSize="13"/>
+          </ListBox>
+
+        </DockPanel>
+      </Border>
+
+      <!-- 右栏：两个可切换的面板 -->
+      <Grid Grid.Column="1">
+
+        <!-- ========== 面板一：切换壁纸 ========== -->
+        <Grid x:Name="WallpaperPanel" Margin="20,18,20,10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12">
+            <TextBlock x:Name="SectionTitle" Text="切换壁纸"
+                       FontSize="19" FontWeight="Bold" Foreground="#111827"
+                       VerticalAlignment="Center"/>
+            <TextBlock x:Name="CountText" Text=""
+                       FontSize="12" Foreground="#6B7280"
+                       VerticalAlignment="Center"/>
+            <Button x:Name="RefreshButton" Content="重新获取今日图片"
+                    Click="OnRefreshClick"
+                    Padding="12,5" FontSize="12"/>
+          </StackPanel>
+
+          <ScrollViewer Grid.Row="1" Margin="0,14,0,0" VerticalScrollBarVisibility="Auto">
+            <WrapPanel x:Name="ThumbsPanel" Orientation="Horizontal"/>
+          </ScrollViewer>
+
+          <TextBlock Grid.Row="2" x:Name="HintText" Text=""
+                     FontSize="12" Foreground="#9CA3AF"
+                     Margin="0,8,0,0" TextWrapping="Wrap"/>
+        </Grid>
+
+        <!-- ========== 面板二：设置 ========== -->
+        <ScrollViewer x:Name="SettingsPanel" IsVisible="False"
+                      Margin="22,18,22,10" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="0">
+
+            <TextBlock Text="设置" FontSize="19" FontWeight="Bold" Foreground="#111827"/>
+
+            <!-- 开机自启动 -->
+            <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1"
+                    CornerRadius="8" Padding="18,16" Margin="0,16,0,0">
+              <StackPanel Spacing="0">
+
+                <CheckBox x:Name="AutoStartCheck" Content="开机自启动"
+                          FontSize="14" Click="OnAutoStartChanged"/>
+
+                <TextBlock Text="在「启动」文件夹中创建指向本程序的快捷方式，登录 Windows 后自动运行。"
+                           FontSize="11" Foreground="#9CA3AF"
+                           Margin="26,6,0,0" TextWrapping="Wrap"/>
+
+                <!-- 二级选项：自启动时的行为 -->
+                <StackPanel x:Name="AutoStartModePanel" Margin="26,16,0,0" Spacing="6">
+                  <TextBlock Text="自启动时执行：" FontSize="12" Foreground="#6B7280"/>
+                  <RadioButton x:Name="ModeShowWindow" GroupName="AutoStartMode"
+                               Content="显示主界面" FontSize="13"
+                               Click="OnAutoStartModeChanged"/>
+                  <RadioButton x:Name="ModeWallpaperOnly" GroupName="AutoStartMode"
+                               Content="仅更新壁纸（后台静默换一张后立即退出）" FontSize="13"
+                               Click="OnAutoStartModeChanged"/>
+                </StackPanel>
+
+              </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="AutoStartHint" Text=""
+                       FontSize="11" Foreground="#9CA3AF"
+                       Margin="0,12,0,0" TextWrapping="Wrap"/>
+
+          </StackPanel>
+        </ScrollViewer>
+
+      </Grid>
+
+    </Grid>
+  </DockPanel>
+</Window>

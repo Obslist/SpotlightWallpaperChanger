@@ -1,0 +1,8 @@
+bin/
+obj/
+picture/
+autochangelog.txt
+settings.json
+*.user
+.vs/
+_small_preview.png
